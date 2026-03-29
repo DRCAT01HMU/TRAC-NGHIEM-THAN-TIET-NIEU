@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU THẬN - TIẾT NIỆU</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e879f9; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #c026d3; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU THẬN TIẾT NIỆU
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+ 
+Phần I: Thận
+1.. Đại cương: Hình thể ngoài, Kích thước và Vị trí
+Câu 1: Thận của người trưởng thành có màu sắc đặc trưng là gì?
+A. Vàng nhạt
+B. Xám tro
+C. Đỏ nâu
+D. Nâu đen
+Đáp án: C
+Câu 2: Mỗi thận có bao nhiêu cực và bao nhiêu bờ?
+A. 2 cực, 2 bờ
+B. 2 cực, 3 bờ
+C. 1 cực, 2 bờ
+D. 3 cực, 2 bờ
+Đáp án: A
+Giải thích: Mỗi thận có 2 cực (trên và dưới) và 2 bờ (ngoài và trong).
+Câu 3: Trục dọc của thận có hướng như thế nào?
+A. Hướng thẳng đứng song song với cột sống
+B. Hướng từ trên xuống dưới và vào trong
+C. Hướng từ trên xuống dưới và ra ngoài
+D. Hướng từ trên xuống dưới và ra trước
+Đáp án: C
+Giải thích: Cực trên của thận nằm gần đường giữa hơn cực dưới, do đó trục dọc của thận hướng về phía dưới - ngoài.
+Câu 4: Ở thai nhi và trẻ sơ sinh, bề mặt thận có đặc điểm gì?
+A. Hoàn toàn nhẵn
+B. Có khoảng 12 thùy rõ rệt
+C. Có các rãnh sâu không đều
+D. Sần sùi
+Đáp án: B
+Giải thích: Ở thai và trẻ mới sinh, thận có 12 thùy. Các thùy này sau đó hòa nhập lại ở người trưởng thành để tạo bề mặt nhẵn.
+Câu 5: Kích thước chiều dài trung bình của một quả thận ở người trưởng thành là bao nhiêu?
+A. 9 cm
+B. 11 cm
+C. 13 cm
+D. 15 cm
+Đáp án: B
+Giải thích: Thận có kích thước khoảng 11 cm chiều dài, 6 cm chiều ngang và 3 cm chiều dày.
+Câu 6: So sánh về kích thước, thận trái và thận phải có đặc điểm gì?
+A. Thận phải thường dài hơn thận trái
+B. Thận trái có thể dài hơn thận phải tới 1,5 cm
+C. Cả hai thận luôn có kích thước bằng nhau
+D. Thận trái hẹp và ngắn hơn thận phải
+Đáp án: B
+Giải thích: Thận trái có thể dài hơn thận phải tới 1,5 cm. Ngoài ra, thận trái cũng hẹp hơn và nằm gần đường giữa hơn.
+Câu 7: Trọng lượng trung bình của thận ở nam giới trưởng thành là bao nhiêu?
+A. 120 g
+B. 135 g
+C. 150 g
+D. 170 g
+Đáp án: C
+Giải thích: Trọng lượng trung bình của thận là 150 g ở nam và 135 g ở nữ.
+Câu 8: Thận nằm ở vị trí nào so với phúc mạc?
+A. Trong phúc mạc
+B. Trước phúc mạc
+C. Dưới phúc mạc
+D. Sau phúc mạc
+Đáp án: D
+Giải thích: Hai thận nằm sau phúc mạc ở hai bên cột sống thắt lưng và được bao quanh bởi mô mỡ.
+Câu 9: Đối chiếu với cột sống, đầu trên của thận ngang mức đốt sống nào?
+A. Ngực 10 (T10)
+B. Ngực 11 (T11)
+C. Ngực 12 (T12)
+D. Thắt lưng 1 (L1)
+Đáp án: C
+Giải thích: Đầu trên thận ngang mức với bờ trên đốt sống ngực 12, đầu dưới ngang với đốt sống thắt lưng 3.
+Câu 10: Tại sao thận phải thường nằm thấp hơn thận trái?
+A. Do động mạch thận phải ngắn hơn
+B. Do tĩnh mạch thận phải ngắn hơn
+C. Do gan ở bên phải đè xuống
+D. Do lách ở bên trái kéo lên
+Đáp án: C
+Giải thích: Thận phải hơi thấp hơn thận trái. Đối chiếu với xương sườn, đầu trên thận phải ngang mức xương sườn 12, trong khi đầu trên thận trái ngang mức xương sườn 11. Sự chênh lệch này chủ yếu do không gian chiếm chỗ của gan ở bên phải.
+1.2. Liên quan của Thận
+Câu 11: Cực trên của cả hai thận liên quan mật thiết với tuyến nào?
+A. Tuyến tụy
+B. Tuyến ức
+C. Tuyến giáp
+D. Tuyến thượng thận
+Đáp án: D
+Giải thích: Cực trên của hai thận thì tròn và liên quan với tuyến thượng thận.
+Câu 12: Bờ ngoài của thận trái liên quan với những cơ quan nào?
+A. Gan và đại tràng lên
+B. Lách và đại tràng xuống
+C. Tá tràng và ruột non
+D. Dạ dày và tụy
+Đáp án: B
+Giải thích: Bờ ngoài thận trái: phần trên có phúc mạc phủ và liên quan với lách, phần dưới tiếp xúc với đại tràng xuống.
+Câu 13: Tại rốn thận, thứ tự các thành phần từ trước ra sau là gì?
+A. Động mạch, Tĩnh mạch, Bể thận
+B. Tĩnh mạch, Bể thận, Động mạch
+C. Bể thận, Động mạch, Tĩnh mạch
+D. Tĩnh mạch, Động mạch, Bể thận
+Đáp án: D
+Giải thích: Vị trí tương đối của các cấu trúc chính của rốn thận là: tĩnh mạch thận ở trước, động mạch thận ở trung gian, và bể thận ở sau (VAP: Vein, Artery, Pelvis).
+Câu 14: Mặt trước của thận phải liên quan với cơ quan nào sau đây?
+A. Lách
+B. Dạ dày
+C. Gan và tá tràng
+D. Hỗng tràng
+Đáp án: C
+Giải thích: Mặt trước thận phải liên quan với gan (chiếm khoảng 3/4 diện tích), một dải hẹp ở trong liên quan với phần xuống tá tràng, và phía dưới liên quan với góc đại tràng phải và ruột non.
+Câu 15: Mặt trước của thận trái KHÔNG liên quan với cơ quan nào sau đây?
+A. Dạ dày
+B. Tụy
+C. Lách
+D. Gan
+Đáp án: D
+Giải thích: Mặt trước thận trái liên quan với tuyến thượng thận, lách, tụy, dạ dày, góc đại tràng trái và hỗng tràng. Gan là cơ quan liên quan với mặt trước thận phải.
+Câu 16: Mặt sau của cả hai thận đều liên quan với các cơ nào?
+A. Cơ thẳng bụng, cơ chéo bụng ngoài
+B. Cơ hoành, cơ thắt lưng lớn, cơ vuông thắt lưng
+C. Cơ thang, cơ lưng rộng
+D. Cơ chậu, cơ bịt trong
+Đáp án: B
+Giải thích: Mặt sau của hai thận nằm trước cơ hoành, các dây chằng cung trong và ngoài, cơ thắt lưng lớn, cơ vuông thắt lưng và cân cơ ngang bụng.
+Câu 17: Ca lâm sàng: Một bệnh nhân bị gãy xương sườn 12 bên phải sau một tai nạn giao thông. Vài giờ sau, bệnh nhân có dấu hiệu tiểu máu. Tổn thương cơ quan nào có khả năng xảy ra nhất?
+A. Lách
+B. Gan
+C. Thận phải
+D. Bàng quang
+Đáp án: C
+Giải thích: Cực trên thận phải ở ngang mức xương sườn 12. Do đó, một chấn thương gây gãy xương sườn 12 có nguy cơ cao gây tổn thương cho thận cùng bên, dẫn đến triệu chứng tiểu máu.
+1.3. Cấu tạo trong và Mạch máu, Thần kinh
+Câu 18: Lớp ngoài cùng bao bọc trực tiếp nhu mô thận là gì?
+A. Mạc thận
+B. Bao mỡ quanh thận
+C. Bao xơ
+D. Phúc mạc
+Đáp án: C
+Giải thích: Thận được bọc trong một bao xơ dễ bóc tách khỏi nhu mô thận.
+Câu 19: Phần nhu mô thận nằm giữa các tháp thận được gọi là gì?
+A. Tia tủy
+B. Mê đạo vỏ
+C. Cột thận
+D. Nhú thận
+Đáp án: C
+Giải thích: Vỏ thận bao gồm phần nằm giữa đáy tháp và bao xơ, và phần mở rộng vào giữa các tháp thận được gọi là các cột thận.
+Câu 20: Đỉnh của các tháp thận (tháp Malpighi) nhô vào các đài thận nhỏ và được gọi là gì?
+A. Diện sàng
+B. Cột thận
+C. Nhú thận
+D. Tia tủy
+Đáp án: C
+Giải thích: Tại xoang thận, các đỉnh tháp nhô vào các đài nhỏ như là các nhú thận.
+Câu 21: Nước tiểu từ các ống góp sẽ đổ vào cấu trúc nào đầu tiên trong hệ thống đài bể thận?
+A. Bể thận
+B. Đài thận lớn
+C. Đài thận nhỏ
+D. Niệu quản
+Đáp án: C
+Giải thích: Các ống nhú (tập hợp của các ống góp) đổ nước tiểu vào các đài nhỏ tại những lỗ trên đỉnh của nhú thận.
+Câu 22: Bể thận thường được hình thành do sự hợp nhất của bao nhiêu đài thận lớn?
+A. 1
+B. 2 hoặc 3
+C. 4 hoặc 5
+D. 7
+Đáp án: B
+Giải thích: Bể thận thường được hình thành từ sự kết hợp của 2 đài lớn, nhưng có thể có thêm đài lớn thứ ba.
+Câu 23: Động mạch thận thường tách ra từ động mạch chủ bụng ở vị trí nào?
+A. Ngay trên nguyên ủy động mạch mạc treo tràng trên
+B. Ngay dưới nguyên ủy động mạch mạc treo tràng trên
+C. Ngang mức nguyên ủy động mạch thân tạng
+D. Dưới chỗ chia đôi của động mạch chủ bụng
+Đáp án: B
+Giải thích: Động mạch thận tách ra từ mặt bên động mạch chủ bụng ngay dưới nguyên ủy động mạch mạc treo tràng trên.
+Câu 24: Động mạch thận phải có đặc điểm đường đi như thế nào so với động mạch thận trái?
+A. Ngắn hơn và đi trước tĩnh mạch chủ dưới
+B. Dài hơn và đi sau tĩnh mạch chủ dưới
+C. Ngắn hơn và đi sau tĩnh mạch chủ dưới
+D. Dài hơn và đi trước tĩnh mạch chủ dưới
+Đáp án: B
+Giải thích: Động mạch thận phải dài hơn động mạch thận trái và chạy sau tĩnh mạch chủ dưới, tĩnh mạch thận phải, đầu tụy và phần xuống tá tràng.
+Câu 25: Các động mạch phân thùy thận được coi là "động mạch tận". Điều này có ý nghĩa lâm sàng là gì?
+A. Chúng rất dễ bị co thắt
+B. Nếu một động mạch bị tắc, vùng thận tương ứng sẽ bị hoại tử do không có tuần hoàn bên
+C. Chúng có thể được tái tạo dễ dàng sau tổn thương
+D. Chúng cấp máu cho toàn bộ quả thận
+Đáp án: B
+Giải thích: Các động mạch phân thùy thận không tiếp nối với các động mạch phân thùy lân cận, do đó chúng được xem là các động mạch tận. Sự tắc nghẽn của một nhánh sẽ dẫn đến nhồi máu và hoại tử vùng nhu mô mà nó cấp máu. Đặc điểm này cũng cho phép phẫu thuật cắt thận bán phần theo phân thùy.
+Câu 26: Trình tự phân nhánh của động mạch trong nhu mô thận là gì?
+A. ĐM phân thùy -> ĐM gian thùy -> ĐM cung -> ĐM gian tiểu thùy
+B. ĐM phân thùy -> ĐM thùy -> ĐM gian thùy -> ĐM cung -> ĐM gian tiểu thùy
+C. ĐM phân thùy -> ĐM cung -> ĐM gian thùy -> ĐM gian tiểu thùy
+D. ĐM phân thùy -> ĐM thùy -> ĐM cung -> ĐM gian thùy -> ĐM gian tiểu thùy
+Đáp án: B
+Giải thích: Sau khi đi vào thận, các động mạch phân thùy phân nhánh lần lượt thành các động mạch thùy, gian thùy, cung và gian tiểu thùy.
+Câu 27: Tĩnh mạch thận trái dài hơn tĩnh mạch thận phải khoảng bao nhiêu lần?
+A. 2 lần
+B. 3 lần
+C. 4 lần
+D. 5 lần
+Đáp án: B
+Giải thích: Tĩnh mạch thận trái dài hơn tĩnh mạch thận phải 3 lần (7.5 cm so với 2.5 cm).
+Câu 28: Tĩnh mạch thận trái nhận máu từ những tĩnh mạch nào sau đây trước khi đổ vào tĩnh mạch chủ dưới?
+A. Tĩnh mạch thượng thận trái và tĩnh mạch sinh dục trái
+B. Chỉ tĩnh mạch thượng thận trái
+C. Chỉ tĩnh mạch sinh dục trái
+D. Tĩnh mạch lách và tĩnh mạch mạc treo tràng dưới
+Đáp án: A
+Giải thích: Tĩnh mạch tuyến sinh dục trái đổ vào tĩnh mạch thận trái từ bên dưới và tĩnh mạch thượng thận trái đổ vào tĩnh mạch thận trái từ phía trên.
+Câu 29: Ca lâm sàng: Trong phẫu thuật ghép thận, thận của người cho thường được lấy từ bên nào và tại sao?
+A. Bên phải, vì dễ tiếp cận hơn
+B. Bên trái, vì tĩnh mạch thận trái dài hơn, tạo điều kiện thuận lợi cho việc khâu nối mạch máu
+C. Bên nào cũng được, không có sự khác biệt
+D. Bên phải, vì động mạch thận phải dài hơn
+Đáp án: B
+Giải thích: Thận trái thường là thận được chọn để cho vì tĩnh mạch thận trái dài hơn tĩnh mạch thận phải gấp 3 lần (7.5 cm so với 2.5 cm). Chiều dài này cung cấp một "cuống mạch" dài hơn, giúp cho phẫu thuật viên dễ dàng hơn trong việc nối tĩnh mạch thận của người cho vào tĩnh mạch của người nhận.
+Câu 30: Thần kinh chi phối cho thận có nguồn gốc từ đâu?
+A. Thần kinh hoành
+B. Thần kinh lang thang (thần kinh X)
+C. Đám rối thận, hình thành từ nhiều nguồn thần kinh tự chủ
+D. Các dây thần kinh gian sườn
+Đáp án: C
+Giải thích: Đám rối thần kinh tự chủ ở quanh động mạch thận được hình thành bởi các nhánh từ hạch và đám rối thân tạng, hạch chủ thận, thần kinh tạng ngực dưới cùng, thần kinh tạng thắt lưng thứ nhất và đám rối động mạch chủ.
+1.4. Bất thường bẩm sinh và Tương quan Lâm sàng
+Câu 31: Tình trạng một thận duy nhất (bất sản thận một bên) có tỷ lệ gặp trong dân số là bao nhiêu?
+A. 1/500
+B. 1/800
+C. 1/1200
+D. 1/2500
+Đáp án: C
+Giải thích: Một thận duy nhất gặp ở 1/1200 cá thể. Tình trạng này thường kết hợp với các bất thường khác của hệ sinh dục-tiết niệu.
+Câu 32: Thận không di chuyển lên vị trí bình thường ở hố thắt lưng mà nằm lại ở vùng chậu hông được gọi là gì?
+A. Thận móng ngựa
+B. Thận lạc chỗ
+C. Thận đôi
+D. Thận phì đại
+Đáp án: B
+Giải thích: Thận không đi lên được đến vị trí đúng ở bụng được gọi là thận lạc chỗ. Vị trí lạc chỗ thường gặp nhất là trong chậu hông.
+Câu 33: Bất thường bẩm sinh nào của thận có đặc điểm hai cực dưới dính vào nhau bởi một eo mô thận?
+A. Thận lạc chỗ
+B. Thận đa nang
+C. Thận móng ngựa
+D. Bất sản thận
+Đáp án: C
+Giải thích: Thận móng ngựa là tình trạng hai khối thận dính với nhau, thường là ở hai cực dưới, bởi một vùng mô thận chạy ngang gọi là eo.
+Câu 34: Tỷ lệ gặp thận móng ngựa trong dân số là bao nhiêu?
+A. 1/100
+B. 1/200
+C. 1/400
+D. 1/1000
+Đáp án: C
+Giải thích: Thận móng ngựa gặp ở 1/400 người.
+Câu 35: Trong dị tật thận móng ngựa, eo thận thường nằm ở vị trí nào so với các mạch máu lớn (động mạch chủ bụng, tĩnh mạch chủ dưới)?
+A. Nằm phía sau
+B. Nằm phía trên
+C. Nằm phía trước
+D. Nằm bên cạnh
+Đáp án: C
+Giải thích: Eo của thận móng ngựa nằm giữa 2 cực dưới, và thường ở trước các mạch máu lớn.
+Câu 36: Bệnh nhân bị thận móng ngựa có nguy cơ cao mắc bệnh lý nào sau đây?
+A. Ung thư thận
+B. Tắc nghẽn chỗ nối bể thận - niệu quản và sỏi thận
+C. Viêm cầu thận cấp
+D. Suy thận mạn
+Đáp án: B
+Giải thích: Thận móng ngựa có thể có tắc chỗ nối bể thận - niệu quản bẩm sinh tới 30%. Đường đi bất thường của niệu quản và sự hiện diện của các mạch máu bất thường có thể gây tắc nghẽn, làm tăng tỷ lệ bệnh sỏi thận.
+Câu 37: Tỷ lệ người có động mạch thận phụ (thêm) là khoảng bao nhiêu?
+A. 10%
+B. 20%
+C. 30%
+D. 50%
+Đáp án: C
+Giải thích: Một động mạch thận cho mỗi thận chỉ gặp ở khoảng 70% số người. Ở 30% còn lại, có thêm các động mạch phụ.
+Câu 38: Một động mạch thận phụ đi tới cực dưới của thận có thể gây ra biến chứng lâm sàng nào?
+A. Tăng huyết áp
+B. Đái tháo nhạt
+C. Ứ nước thận do chèn ép niệu quản
+D. Viêm bể thận
+Đáp án: C
+Giải thích: Các động mạch thận thêm tới cực dưới thường bắt chéo niệu quản và có thể làm tắc niệu quản, gây ra tình trạng ứ nước thận.
+Câu 39: Ca lâm sàng: Một thanh niên 25 tuổi đi khám vì đau hông lưng âm ỉ. Chụp UIV (niệu đồ tĩnh mạch) cho thấy hai bể thận nằm thấp hơn bình thường và các đài thận dưới hướng vào trong thay vì hướng ra ngoài. Chẩn đoán hình ảnh này gợi ý nhiều nhất đến bất thường nào?
+A. Thận lạc chỗ hai bên
+B. Thận móng ngựa
+C. Thận đôi hai bên
+D. Bất sản thận
+Đáp án: B
+Giải thích: Trong thận móng ngựa, do sự hợp nhất của hai cực dưới, trục của mỗi thận bị thay đổi. Các cực dưới bị kéo vào trong về phía đường giữa, làm cho các đài thận dưới cũng hướng vào trong hoặc hướng xuống dưới, khác với hướng dưới-ngoài bình thường. Đây là một dấu hiệu X-quang kinh điển của thận móng ngựa.
+Câu 40: Tình trạng "cổ tay áo thận" là một biến thể giải phẫu của cấu trúc nào?
+A. Động mạch thận
+B. Tĩnh mạch thận
+C. Bể thận
+D. Niệu quản
+Đáp án: B
+Giải thích: Tình trạng có 2 tĩnh mạch thận trái, một đi trước và một đi sau động mạch chủ bụng, được gọi là còn tồn tại "cổ tay áo thận".
+Câu 41: Tại sao việc thắt tĩnh mạch thận phải trong phẫu thuật lại nguy hiểm hơn nhiều so với thắt tĩnh mạch thận trái (ở vị trí bên phải chỗ đổ vào của các nhánh bên)?
+A. Vì tĩnh mạch thận phải lớn hơn
+B. Vì tĩnh mạch thận phải không có các nhánh bên quan trọng để tạo tuần hoàn bàng hệ
+C. Vì tĩnh mạch thận phải dẫn lưu nhiều máu hơn
+D. Vì tĩnh mạch thận phải nằm sâu hơn
+Đáp án: B
+Giải thích: Tĩnh mạch thận trái nhận máu từ tĩnh mạch thượng thận và sinh dục trái, tạo ra một đường dẫn lưu bàng hệ phong phú. Nếu thắt tĩnh mạch thận trái ở phía ngoài (bên phải) các nhánh này, máu từ thận vẫn có thể chảy về hệ thống tĩnh mạch chủ qua các đường nối này. Ngược lại, tĩnh mạch thận phải không có các nhánh bên lớn tương tự, do đó việc thắt nó sẽ gây ứ máu và tổn thương thận nghiêm trọng.
+Câu 42: Khi khám lâm sàng, làm thế nào để có thể sờ thấy cực dưới của thận ở người gầy?
+A. Yêu cầu bệnh nhân ho mạnh
+B. Yêu cầu bệnh nhân nín thở
+C. Yêu cầu bệnh nhân hít vào hết sức và khám bằng hai tay (phương pháp chạm thận)
+D. Yêu cầu bệnh nhân nằm sấp
+Đáp án: C
+Giải thích: Ở người gầy có thành bụng mỏng, có thể sờ thấy cực dưới thận khi bệnh nhân hít vào hết sức. Động tác hít vào làm cơ hoành đẩy thận xuống thấp, và việc khám vùng thắt lưng bằng hai tay (một tay ở sau, một tay ở trước) có thể giúp cảm nhận được cực dưới thận.
+Câu 43: Mặt phẳng ngang qua môn vị đi qua phần nào của rốn thận trái?
+A. Phần trên
+B. Phần giữa
+C. Phần dưới
+D. Không đi qua
+Đáp án: C
+Giải thích: Mặt phẳng ngang qua môn vị đi qua phần trên của rốn thận phải và phần dưới của rốn thận trái.
+Câu 44: Vùng phúc mạc phủ lên diện dạ dày ở mặt trước thận trái thuộc về cấu trúc nào?
+A. Túi lớn
+B. Túi bé (hậu cung mạc nối)
+C. Mạc treo đại tràng ngang
+D. Mạc dính tá tụy
+Đáp án: B
+Giải thích: Diện dạ dày ở mặt trước thận trái được phủ bởi phúc mạc của túi bé.
+Câu 45: Các mạch dưới sườn và các thần kinh dưới sườn, chậu hạ vị, chậu bẹn có liên quan đến mặt nào của thận?
+A. Mặt trước
+B. Mặt sau
+C. Bờ ngoài
+D. Bờ trong
+Đáp án: B
+Giải thích: Mặt sau - trong của hai thận liên quan với các cơ thành bụng sau, và cũng liên quan với các mạch dưới sườn và các thần kinh dưới sườn, chậu hạ vị và chậu bẹn.
+Câu 46: Đôi khi cơ hoành bị khuyết ở một tam giác nhỏ ngay trên dây chằng cung ngoài, điều này tạo ra nguy cơ gì?
+A. Thoát vị hoành
+B. Mô mỡ quanh thận tiếp xúc trực tiếp với màng phổi
+C. Tràn khí màng phổi
+D. Tổn thương thần kinh hoành
+Đáp án: B
+Giải thích: Một khuyết hiếm gặp của cơ hoành ở ngay trên dây chằng cung ngoài có thể cho phép mô mỡ quanh thận tiếp xúc trực tiếp với màng phổi hoành, tạo ra một con đường tiềm tàng cho sự lan truyền của nhiễm trùng hoặc tổn thương giữa khoang sau phúc mạc và khoang màng phổi.
+Câu 47: Vùng có các lỗ đổ của các ống nhú trên đỉnh nhú thận được gọi là gì?
+A. Mê đạo vỏ
+B. Tia tủy
+C. Diện sàng
+D. Cột thận
+Đáp án: C
+Giải thích: Trên nhú thận có diện sàng, là vùng có các lỗ đổ của các ống nhú (ống Bellini).
+Câu 48: Các đài thận nhỏ thường được xếp thành bao nhiêu đôi?
+A. 3 đôi
+B. 5 đôi
+C. 7 đôi
+D. 9 đôi
+Đáp án: C
+Giải thích: Các đài nhỏ của mỗi thận thường được xếp thành 7 đôi (7 đài bụng và 7 đài lưng).
+Câu 49: Khi có tình trạng ứ nước tiểu lâu ngày do tắc nghẽn, hình ảnh X-quang của các đài thận sẽ thay đổi như thế nào?
+A. Các đài thận co nhỏ lại
+B. Hình chén bình thường của các đài nhỏ bị mất đi do giãn rộng
+C. Không có sự thay đổi rõ rệt
+D. Các đài thận trở nên đậm cản quang hơn
+Đáp án: B
+Giải thích: Khi có ứ nước tiểu lâu ngày, áp lực trong hệ thống đài bể thận tăng lên, làm cho đài - bể thận và niệu quản giãn ra. Hình ảnh hình chén lõm bình thường của các đài nhỏ (do nhú thận lồi vào) sẽ bị tù, phẳng hoặc thậm chí lồi ra, làm mất đi hình dạng đặc trưng.
+Câu 50: Hạch lớn nhất trong đám rối thần kinh thận thường nằm ở đâu?
+A. Phía trước nguyên ủy động mạch thận
+B. Phía sau nguyên ủy động mạch thận
+C. Trong xoang thận
+D. Gần cực trên của thận
+Đáp án: B
+Giải thích: Trong đám rối thần kinh thận có các hạch nhỏ, và hạch lớn nhất thường được tìm thấy ở phía sau nguyên ủy của động mạch thận.
+ 
+Phần II: Niệu quản
+2.. Đường đi và các Chỗ hẹp Sinh lý
+Câu 51: Chức năng chính của niệu quản là gì?
+A. Lọc máu để tạo nước tiểu
+B. Lưu trữ nước tiểu
+C. Dẫn nước tiểu từ bể thận xuống bàng quang
+D. Sản xuất hormone erythropoietin
+Đáp án: C
+Giải thích: Hai niệu quản là hai ống cơ có chức năng dẫn nước tiểu từ bể thận xuống bàng quang bằng các sóng nhu động.
+Câu 52: Chiều dài trung bình của niệu quản ở người trưởng thành là bao nhiêu?
+A. 15 - 20 cm
+B. 25 - 30 cm
+C. 35 - 40 cm
+D. 45 - 50 cm
+Đáp án: B
+Giải thích: Niệu quản dài khoảng 25 tới 30 cm, có thành dày và lòng hẹp.
+Câu 53: Đường đi của niệu quản được chia thành mấy đoạn chính?
+A. 1 đoạn (đoạn bụng)
+B. 2 đoạn (đoạn bụng và đoạn chậu hông)
+C. 3 đoạn (đoạn trên, giữa, dưới)
+D. 4 đoạn (tương ứng với các đốt sống thắt lưng)
+Đáp án: B
+Giải thích: Đường đi của niệu quản bao gồm đoạn bụng và đoạn chậu hông.
+Câu 54: Đâu KHÔNG phải là một trong ba vị trí hẹp sinh lý của niệu quản?
+A. Chỗ nối bể thận - niệu quản
+B. Đoạn bắt chéo động mạch sinh dục
+C. Đoạn bắt chéo bó mạch chậu
+D. Đoạn niệu quản nội thành (trong thành bàng quang)
+Đáp án: B
+Giải thích: Ba chỗ hẹp sinh lý của niệu quản, nơi sỏi thường bị kẹt lại, là: (1) chỗ nối niệu quản - bể thận, (2) tại vành chậu hông nơi niệu quản bắt chéo các động mạch chậu, và (3) đoạn ngắn đi trong thành bàng quang. Đoạn bắt chéo động mạch sinh dục không phải là một chỗ hẹp điển hình.
+Câu 55: Ca lâm sàng: Một bệnh nhân nam 45 tuổi vào viện vì cơn đau quặn thận dữ dội. Chụp CT-scan không cản quang phát hiện một viên sỏi 4 mm. Vị trí nào sau đây sỏi có khả năng bị kẹt lại cao nhất?
+A. Ngay tại bể thận
+B. Chỗ nối bể thận - niệu quản
+C. Đoạn giữa niệu quản bụng
+D. Đoạn niệu quản sau khi đã vào trong chậu hông
+Đáp án: B
+Giải thích: Chỗ nối bể thận - niệu quản là chỗ hẹp sinh lý đầu tiên mà nước tiểu và sỏi phải đi qua. Đây là vị trí rất phổ biến mà sỏi bị kẹt lại, gây tắc nghẽn cấp tính và dẫn đến cơn đau quặn thận điển hình.
+2.2. Liên quan Giải phẫu và Tương quan Lâm sàng
+Câu 56: Ở đoạn bụng, niệu quản đi ở vị trí nào so với cơ thắt lưng lớn?
+A. Phía sau
+B. Phía trước
+C. Phía trong
+D. Phía ngoài
+Đáp án: B
+Giải thích: Ở đoạn bụng, niệu quản đi xuống dưới và hơi chếch vào trong ở phía trước cơ thắt lưng lớn.
+Câu 57: Ở đoạn bụng, niệu quản bắt chéo phía sau cấu trúc mạch máu nào?
+A. Động mạch chủ bụng
+B. Tĩnh mạch chủ dưới
+C. Các mạch máu sinh dục (động mạch và tĩnh mạch tinh hoàn/buồng trứng)
+D. Động mạch mạc treo tràng dưới
+Đáp án: C
+Giải thích: Mặt trước niệu quản được phúc mạc phủ và bị các mạch tuyến sinh dục bắt chéo phía trước (tức là niệu quản đi sau các mạch này).
+Câu 58: Niệu quản phải bắt chéo phía trước động mạch nào khi đi vào chậu hông?
+A. Chỗ tận cùng của động mạch chậu chung phải
+B. Chỗ bắt đầu của động mạch chậu ngoài phải
+C. Động mạch chậu trong phải
+D. Động mạch cùng giữa
+Đáp án: B
+Giải thích: Niệu quản phải bắt chéo chỗ bắt đầu của động mạch chậu ngoài, trong khi niệu quản trái bắt chéo chỗ tận cùng của động mạch chậu chung.
+Câu 59: Niệu quản trái bị bắt chéo phía trước bởi các mạch máu nào?
+A. Các mạch đại tràng phải
+B. Các mạch hồi đại tràng
+C. Các mạch đại tràng trái
+D. Các mạch mạc treo tràng trên
+Đáp án: C
+Giải thích: Niệu quản trái bị bắt chéo phía trước bởi các mạch đại tràng trái.
+Câu 60: Về phía trong, niệu quản phải liên quan với cấu trúc mạch máu lớn nào?
+A. Động mạch chủ bụng
+B. Tĩnh mạch chủ dưới
+C. Tĩnh mạch mạc treo tràng dưới
+D. Động mạch thận trái
+Đáp án: B
+Giải thích: Về phía trong, niệu quản phải liên quan với tĩnh mạch chủ dưới.
+Câu 61: Ở nữ giới, trong đoạn chậu hông, niệu quản đi ở vị trí nào so với buồng trứng?
+A. Phía trước
+B. Phía sau
+C. Phía trên
+D. Phía dưới
+Đáp án: B
+Giải thích: Niệu quản nữ đi sau buồng trứng và tạo nên giới hạn sau của hố buồng trứng.
+Câu 62: Mối liên quan giải phẫu kinh điển "nước chảy dưới cầu" mô tả mối quan hệ giữa niệu quản và cấu trúc nào ở nữ giới?
+A. Niệu quản và ống dẫn trứng
+B. Niệu quản và dây chằng tròn
+C. Niệu quản và động mạch tử cung
+D. Niệu quản và dây chằng rộng
+Đáp án: C
+Giải thích: Trong phẫu thuật vùng chậu ở nữ, có một mối liên quan cực kỳ quan trọng: động mạch tử cung ("cầu") bắt chéo phía trước niệu quản ("nước"). Điều này có nghĩa là niệu quản nằm dưới và sau động mạch tử cung. Việc xác định và bảo vệ niệu quản là tối quan trọng khi kẹp và cắt động mạch tử cung trong phẫu thuật cắt tử cung.
+Câu 63: Ca lâm sàng: Một phụ nữ 50 tuổi, 3 ngày sau phẫu thuật cắt tử cung hoàn toàn, xuất hiện sốt, đau hông lưng bên phải và có hiện tượng rò rỉ nước tiểu qua âm đạo. Biến chứng có khả năng xảy ra nhất là gì?
+A. Nhiễm trùng vết mổ
+B. Tắc ruột sau mổ
+C. Tổn thương niệu quản phải trong lúc phẫu thuật
+D. Viêm bàng quang
+Đáp án: C
+Giải thích: Các triệu chứng trên rất điển hình cho một tổn thương niệu quản do phẫu thuật. Việc kẹp, thắt hoặc cắt nhầm niệu quản trong lúc phẫu thuật cắt tử cung (đặc biệt là khi xử lý động mạch tử cung) có thể gây tắc nghẽn (gây đau hông lưng, sốt do ứ nước nhiễm trùng) và/hoặc rò rỉ nước tiểu, tạo thành lỗ rò niệu quản-âm đạo.
+Câu 64: Ở nam giới, cấu trúc nào sau đây bắt chéo phía trước niệu quản ngay trước khi niệu quản cắm vào bàng quang?
+A. Túi tinh
+B. Ống dẫn tinh
+C. Tuyến tiền liệt
+D. Niệu đạo
+Đáp án: B
+Giải thích: Ở nam, ống dẫn tinh ôm lấy mặt sau dưới của niệu quản, tức là ống dẫn tinh bắt chéo phía trước niệu quản, trước khi niệu quản xuyên vào thành bàng quang.
+Câu 65: Đoạn niệu quản đi chếch trong thành bàng quang (đoạn nội thành) có vai trò quan trọng gì?
+A. Hấp thu lại nước
+B. Tạo ra nhu động đẩy nước tiểu
+C. Hoạt động như một van chống trào ngược
+D. Tiết ra chất nhầy
+Đáp án: C
+Giải thích: Đoạn niệu quản đi chếch trong thành bàng quang dài khoảng 1.5 - 2.0 cm. Khi áp lực trong bàng quang tăng lên (lúc bàng quang đầy), thành bàng quang ép vào đoạn niệu quản này, làm xẹp lòng ống và ngăn không cho nước tiểu trào ngược từ bàng quang lên niệu quản.
+2.3. Cấp máu và Bất thường
+Câu 66: Nguồn cấp máu cho đoạn trên của niệu quản chủ yếu đến từ động mạch nào?
+A. Động mạch bàng quang trên
+B. Động mạch sinh dục
+C. Động mạch thận
+D. Động mạch chậu chung
+Đáp án: C
+Giải thích: Niệu quản được cấp máu theo từng đoạn từ các nguồn lân cận. Đoạn trên (gần thận) nhận máu từ các nhánh của động mạch thận.
+Câu 67: Nguồn cấp máu cho đoạn dưới của niệu quản chủ yếu đến từ động mạch nào?
+A. Động mạch thận
+B. Động mạch chủ bụng
+C. Động mạch bàng quang dưới và động mạch tử cung/âm đạo (ở nữ)
+D. Động mạch mạc treo tràng dưới
+Đáp án: C
+Giải thích: Đoạn dưới của niệu quản (gần bàng quang) nhận máu từ các nhánh của động mạch bàng quang dưới, động mạch trực tràng giữa, và ở nữ giới còn có các nhánh từ động mạch tử cung và âm đạo.
+Câu 68: Khi thực hiện phẫu thuật trên niệu quản, tại sao việc bóc tách niệu quản ra khỏi các mô xung quanh phải được thực hiện một cách cẩn trọng?
+A. Để tránh làm tổn thương thần kinh cảm giác
+B. Vì các mạch máu cấp cho niệu quản rất nhỏ và nằm ở lớp áo ngoài, việc bóc tách quá rộng có thể làm tổn thương nguồn cấp máu gây hoại tử
+C. Để tránh làm rách phúc mạc
+D. Vì niệu quản rất dễ bị co thắt
+Đáp án: B
+Giải thích: Các động mạch cấp máu cho niệu quản là những nhánh nhỏ, mỏng manh, chạy dọc theo lớp áo ngoài của niệu quản. Việc bóc tách niệu quản ra khỏi giường mỡ và mô liên kết xung quanh một cách rộng rãi sẽ làm đứt các mạch máu này, gây thiếu máu nuôi và có thể dẫn đến hoại tử, hẹp hoặc rò rỉ niệu quản sau phẫu thuật.
+Câu 69: Tình trạng có 2 niệu quản cùng xuất phát từ một quả thận được gọi là gì?
+A. Niệu quản lạc chỗ
+B. Niệu quản đôi (thận-niệu quản đôi)
+C. Niệu quản khổng lồ
+D. Hẹp niệu quản
+Đáp án: B
+Giải thích: Niệu quản đôi là tình trạng có 2 hệ thống thu thập (bể thận và niệu quản) cho một quả thận, bắt nguồn từ việc có 2 nụ niệu quản phát triển từ ống trung thận.
+Câu 70: Tỷ lệ gặp niệu quản đôi một bên trong dân số là bao nhiêu?
+A. 1/1000
+B. 1/800
+C. 1/500
+D. 1/250
+Đáp án: D
+Giải thích: Niệu quản đôi ở một bên có tỷ lệ gặp khoảng 1/250 người.
+Câu 71: Trong dị tật niệu quản đôi hoàn toàn, niệu quản của phần trên thận thường cắm vào bàng quang ở vị trí nào so với niệu quản của phần dưới thận (quy luật Weigert-Meyer)?
+A. Cao hơn và ra ngoài hơn
+B. Thấp hơn và vào trong hơn
+C. Cùng một vị trí
+D. Phía sau
+Đáp án: B
+Giải thích: Theo quy luật Weigert-Meyer, trong hệ thống thận-niệu quản đôi hoàn toàn, niệu quản dẫn lưu cho phần trên của thận sẽ đi xuống và cắm vào bàng quang ở vị trí thấp hơn và trong hơn so với lỗ đổ của niệu quản dẫn lưu cho phần dưới thận. Lỗ niệu quản trên thường dễ bị lạc chỗ và tắc nghẽn, trong khi lỗ niệu quản dưới thường dễ bị trào ngược.
+Câu 72: Niệu quản lạc chỗ là tình trạng lỗ niệu quản đổ vào một vị trí bất thường. Ở nữ giới, nếu niệu quản lạc chỗ đổ vào âm đạo, bệnh nhân sẽ có triệu chứng lâm sàng đặc trưng nào?
+A. Đau bụng kinh dữ dội
+B. Tiểu không tự chủ hoàn toàn
+C. Són tiểu liên tục, không kiểm soát được, ngay cả khi vẫn có thể đi tiểu bình thường
+D. Bí tiểu cấp
+Đáp án: C
+Giải thích: Nếu lỗ niệu quản lạc chỗ đổ vào vị trí dưới cơ thắt niệu đạo ngoài (ví dụ như ở tiền đình âm đạo hoặc trong âm đạo), nước tiểu từ quả thận tương ứng sẽ chảy ra ngoài liên tục mà không qua sự kiểm soát của cơ thắt. Bệnh nhân (thường là bé gái) sẽ có triệu chứng rỉ nước tiểu liên tục làm ẩm quần lót, trong khi vẫn có những lần đi tiểu bình thường từ bàng quang.
+Câu 73: Ở nam giới, niệu quản lạc chỗ luôn đổ vào vị trí nào so với cơ thắt niệu đạo ngoài?
+A. Phía trên
+B. Phía dưới
+C. Ngang mức
+D. Trong bìu
+Đáp án: A
+Giải thích: Ở nam, niệu quản lạc chỗ có thể cắm vào cổ bàng quang, niệu đạo tiền liệt, túi tinh hoặc ống dẫn tinh, nhưng luôn luôn ở phía trên (gần hơn) cơ thắt niệu đạo ngoài. Do đó, bệnh nhân nam bị niệu quản lạc chỗ thường không bị són tiểu.
+Câu 74: Thành của niệu quản được cấu tạo bởi mấy lớp chính?
+A. 2 lớp (niêm mạc và cơ)
+B. 3 lớp (áo ngoài, cơ trơn và niêm mạc)
+C. 4 lớp (thanh mạc, cơ, dưới niêm mạc, niêm mạc)
+D. 1 lớp (mô liên kết)
+Đáp án: B
+Giải thích: Thành của niệu quản bao gồm một lớp áo ngoài (mô liên kết), một lớp cơ trơn ở giữa và một lớp niêm mạc (biểu mô đường niệu) ở bên trong.
+Câu 75: Bạch huyết từ đoạn trên của niệu quản chủ yếu đổ về đâu?
+A. Các hạch chậu trong
+B. Các hạch bẹn
+C. Các hạch cạnh động mạch chủ (hạch thận)
+D. Các hạch mạc treo
+Đáp án: C
+Giải thích: Bạch huyết từ phần trên niệu quản đổ về các mạch thu thập của thận hoặc chạy thẳng tới các hạch bạch huyết bên động mạch chủ, gần nguyên ủy của động mạch sinh dục.
+Câu 76: Bạch huyết từ đoạn chậu hông của niệu quản đổ về các nhóm hạch nào?
+A. Chỉ các hạch chậu ngoài
+B. Chỉ các hạch chậu trong
+C. Các hạch chậu chung, chậu trong và chậu ngoài
+D. Các hạch bẹn nông và sâu
+Đáp án: C
+Giải thích: Các mạch bạch huyết từ đoạn chậu hông của niệu quản có thể tận cùng ở các hạch chậu chung, chậu trong hoặc chậu ngoài.
+Câu 77: Sự chi phối thần kinh giao cảm cho niệu quản có nguồn gốc từ các đoạn tủy nào?
+A. Cổ 5 - Ngực 1
+B. Ngực dưới và Thắt lưng trên (T10-L1/L2)
+C. Cùng 2 - Cùng 4
+D. Chỉ từ đám rối hạ vị
+Đáp án: B
+Giải thích: Niệu quản được chi phối bởi các sợi giao cảm đến từ ba đốt tủy ngực dưới và đốt tủy thắt lưng trên.
+Câu 78: Cơn đau do sỏi niệu quản (cơn đau quặn thận) được truyền theo các sợi thần kinh cảm giác đi cùng với hệ thần kinh nào?
+A. Hệ thần kinh thân thể (somatic)
+B. Hệ thần kinh giao cảm
+C. Hệ thần kinh đối giao cảm
+D. Thần kinh hoành
+Đáp án: B
+Giải thích: Cảm giác đau tạng từ niệu quản (do căng trướng) được truyền theo các sợi cảm giác đi cùng với các dây thần kinh giao cảm về các đoạn tủy T10-L2. Điều này giải thích tại sao cơn đau quặn thận thường lan từ vùng hông lưng xuống vùng bẹn và cơ quan sinh dục ngoài, theo sự phân bố của các da khoanh tương ứng.
+Câu 79: Sự chi phối thần kinh đối giao cảm cho niệu quản có nguồn gốc từ đâu?
+A. Thần kinh lang thang (X)
+B. Các đoạn tủy ngực
+C. Các đoạn tủy thắt lưng
+D. Các đoạn tủy cùng S2-S4
+Đáp án: D
+Giải thích: Các sợi đối giao cảm chi phối cho niệu quản đến từ các đốt tủy cùng hai tới bốn (S2-S4).
+Câu 80: Khi bàng quang căng, khoảng cách giữa hai lỗ niệu quản sẽ thay đổi như thế nào?
+A. Gần lại với nhau
+B. Xa nhau ra, có thể tới 5 cm
+C. Không thay đổi
+D. Một lỗ di chuyển lên, một lỗ di chuyển xuống
+Đáp án: B
+Giải thích: Khi bàng quang rỗng, hai lỗ niệu quản cách nhau khoảng 2.5 cm. Khi bàng quang căng, thành bàng quang giãn ra, làm cho khoảng cách giữa hai lỗ cũng tăng lên, có thể gấp đôi và đạt tới 5 cm.
+ 
+Phần III: Bàng quang
+3.. Vị trí, Hình thể và Liên quan
+Câu 81: Khi rỗng, bàng quang nằm ở đâu?
+A. Hoàn toàn trong ổ bụng
+B. Hoàn toàn trong chậu hông, sau xương mu
+C. Ở vùng hạ vị, trước phúc mạc
+D. Nằm vắt ngang qua eo chậu trên
+Đáp án: B
+Giải thích: Khi bàng quang rỗng, nó là một tạng nằm hoàn toàn trong chậu hông và ở ngay sau xương mu.
+Câu 82: Khi bàng quang căng đầy, nó sẽ thay đổi vị trí như thế nào?
+A. Lún sâu hơn vào trong chậu hông
+B. Di chuyển sang bên phải
+C. Mở rộng lên phía trên vào ổ bụng, nằm sau thành bụng trước
+D. Không thay đổi vị trí, chỉ tăng kích thước
+Đáp án: C
+Giải thích: Khi căng đầy nước tiểu, bàng quang mở rộng lên trên, vượt qua bờ trên xương mu để vào ổ bụng và nằm ngay sau thành bụng trước.
+Câu 83: Hình thể của bàng quang khi rỗng được mô tả là gì?
+A. Hình trứng
+B. Hình cầu
+C. Hình tứ diện
+D. Hình đĩa
+Đáp án: C
+Giải thích: Khi bàng quang rỗng, nó có hình tứ diện với một đỉnh, một đáy, một cổ và ba mặt (một mặt trên và hai mặt dưới-bên).
+Câu 84: Đáy bàng quang ở nam giới liên quan với các cấu trúc nào sau đây?
+A. Trực tràng, túi tinh và ống dẫn tinh
+B. Chỉ có trực tràng
+C. Tuyến tiền liệt và niệu đạo
+D. Đại tràng sigma
+Đáp án: A
+Giải thích: Ở nam, phần trên của đáy bàng quang liên quan với trực tràng qua túi cùng trực tràng - bàng quang. Phần dưới của đáy được ngăn cách với trực tràng bởi túi tinh và ống dẫn tinh.
+Câu 85: Ở nữ giới, đáy bàng quang liên quan mật thiết với cấu trúc nào?
+A. Cổ tử cung
+B. Thân tử cung
+C. Thành trước âm đạo
+D. Trực tràng
+Đáp án: C
+Giải thích: Ở nữ, đáy bàng quang liên quan trực tiếp với thành trước âm đạo.
+Câu 86: Cổ bàng quang ở nam giới nằm ngay trên và liên tục với cấu trúc nào?
+A. Hoành niệu dục
+B. Đáy tuyến tiền liệt
+C. Hành xốp
+D. Túi tinh
+Đáp án: B
+Giải thích: Ở nam, cổ bàng quang là vùng chuyển tiếp, nằm ngay trên và liên tục trực tiếp với đáy của tuyến tiền liệt.
+Câu 87: Dây chằng rốn giữa là di tích của cấu trúc nào trong thời kỳ phôi thai?
+A. Động mạch rốn
+B. Tĩnh mạch rốn
+C. Ống niệu rốn
+D. Ống noãn hoàng
+Đáp án: C
+Giải thích: Dây chằng rốn giữa đi từ đỉnh bàng quang lên rốn, là di tích của ống niệu rốn (urachus) thời kỳ bào thai.
+Câu 88: Mặt trên của bàng quang ở nữ giới liên quan với cơ quan nào?
+A. Buồng trứng
+B. Trực tràng
+C. Tử cung
+D. Ruột thừa
+Đáp án: C
+Giải thích: Ở nữ, mặt trên bàng quang liên quan với thân tử cung. Phúc mạc từ mặt trên bàng quang lật lên tử cung tạo thành túi cùng bàng quang - tử cung.
+Câu 89: Ca lâm sàng: Một bệnh nhân bị chấn thương vùng bụng dưới khi bàng quang đang căng đầy. Phim chụp X-quang có bơm thuốc cản quang vào bàng quang cho thấy thuốc thoát ra và lan tỏa giữa các quai ruột. Tổn thương này được gọi là gì?
+A. Vỡ bàng quang ngoài phúc mạc
+B. Vỡ bàng quang trong phúc mạc
+C. Rò bàng quang - ruột
+D. Vỡ niệu đạo
+Đáp án: B
+Giải thích: Mặt trên của bàng quang được phúc mạc che phủ. Khi bàng quang căng và bị vỡ ở mặt trên (vùng vòm), nước tiểu sẽ tràn vào ổ phúc mạc, gây viêm phúc mạc. Hình ảnh thuốc cản quang lan tỏa giữa các quai ruột là dấu hiệu kinh điển của vỡ bàng quang trong phúc mạc.
+Câu 90: Thủ thuật đặt thông bàng quang trên xương mu được thực hiện an toàn khi nào và tại sao?
+A. Khi bàng quang rỗng, để tránh chọc vào ruột
+B. Khi bàng quang căng, vì nó đẩy phúc mạc lên cao, tạo ra một "cửa sổ" ngoài phúc mạc để chọc kim
+C. Bất kỳ lúc nào, vì bàng quang luôn nằm ngoài phúc mạc
+D. Chỉ ở trẻ em, vì bàng quang nằm cao
+Đáp án: B
+Giải thích: Khi bàng quang căng đầy, nó đội phúc mạc thành lên trên, ra khỏi vùng trên xương mu. Điều này tạo ra một khoảng không gian mà mặt trước của bàng quang tiếp xúc trực tiếp với thành bụng trước mà không có phúc mạc che phủ. Bác sĩ có thể lợi dụng "cửa sổ" này để chọc kim vào bàng quang lấy nước tiểu hoặc đặt ống thông dẫn lưu mà không đi qua ổ phúc mạc, tránh nguy cơ viêm phúc mạc.
+3.2. Cấu tạo trong và Tương quan Lâm sàng
+Câu 91: Vùng niêm mạc bàng quang luôn phẳng, nhẵn và dính chặt vào lớp cơ bên dưới ngay cả khi bàng quang rỗng là vùng nào?
+A. Đỉnh bàng quang
+B. Cổ bàng quang
+C. Tam giác bàng quang
+D. Toàn bộ mặt trên
+Đáp án: C
+Giải thích: Niêm mạc của hầu hết bàng quang được gắn lỏng lẻo với lớp cơ nên sẽ gấp nếp khi rỗng. Tuy nhiên, tại vùng tam giác bàng quang, niêm mạc dính chặt vào lớp cơ nên luôn nhẵn.
+Câu 92: Tam giác bàng quang được giới hạn bởi ba góc là gì?
+A. Hai lỗ niệu quản và đỉnh bàng quang
+B. Hai lỗ niệu quản và lỗ niệu đạo trong
+C. Lỗ niệu đạo trong và hai ống phóng tinh
+D. Đỉnh, cổ và đáy bàng quang
+Đáp án: B
+Giải thích: Tam giác bàng quang là một vùng hình tam giác ở đáy bàng quang, được giới hạn bởi hai lỗ niệu quản ở hai góc sau-bên và lỗ niệu đạo trong ở góc trước-dưới.
+Câu 93: Cấu trúc nào nối liền hai lỗ niệu quản ở giới hạn trên của tam giác bàng quang?
+A. Nếp gian niệu quản
+B. Cơ tam giác sâu
+C. Mào gian niệu quản
+D. Dây chằng liên niệu quản
+Đáp án: C
+Giải thích: Giới hạn trên của tam giác là một gờ cơ hơi cong, nối hai lỗ niệu quản, được gọi là mào gian niệu quản.
+Câu 94: Ở nam giới lớn tuổi, sự phì đại của thùy nào của tuyến tiền liệt có thể gây ra một chỗ nhô lên ở ngay sau lỗ niệu đạo trong, gọi là lưỡi gà bàng quang?
+A. Thùy trước
+B. Thùy sau
+C. Hai thùy bên
+D. Thùy giữa
+Đáp án: D
+Giải thích: Ở nam giới, đặc biệt là sau tuổi trung niên, sự phì đại của thùy giữa tuyến tiền liệt có thể đội niêm mạc sàn bàng quang ở ngay sau lỗ niệu đạo trong lên, tạo thành một cấu trúc gọi là lưỡi gà bàng quang.
+Câu 95: Ở nam giới, cơ thắt nào bao quanh cổ bàng quang và đoạn niệu đạo trước tiền liệt, có chức năng ngăn chặn sự phóng tinh ngược dòng?
+A. Cơ thắt niệu đạo ngoài (cơ vân)
+B. Cơ bức niệu
+C. Cơ thắt trước tiền liệt (cơ trơn)
+D. Cơ hành xốp
+Đáp án: C
+Giải thích: Cổ bàng quang của nam giới được bao quanh bởi một vòng cơ trơn gọi là cơ thắt trước tiền liệt. Cơ này co lại trong quá trình phóng tinh để đóng kín cổ bàng quang, ngăn không cho tinh dịch trào ngược vào bàng quang.
+Câu 96: Ca lâm sàng: Một bệnh nhân nam 65 tuổi sau khi phẫu thuật cắt đốt nội soi tuyến tiền liệt (TURP) vì phì đại lành tính, than phiền rằng ông không thấy tinh dịch xuất ra ngoài khi đạt cực khoái. Hiện tượng này được giải thích do tổn thương cấu trúc nào?
+A. Ống phóng tinh
+B. Cơ thắt niệu đạo ngoài
+C. Cơ thắt trước tiền liệt
+D. Dây thần kinh thẹn
+Đáp án: C
+Giải thích: Phẫu thuật cắt đốt nội soi tuyến tiền liệt thường làm tổn thương hoặc phá hủy cơ thắt trước tiền liệt ở cổ bàng quang. Khi cơ này mất chức năng, cổ bàng quang không thể đóng kín trong lúc phóng tinh, dẫn đến tinh dịch bị đẩy ngược vào bàng quang thay vì ra ngoài qua niệu đạo. Đây là hiện tượng phóng tinh ngược dòng, một biến chứng phổ biến của phẫu thuật này.
+3.3. Mạch máu, Thần kinh và Bạch huyết
+Câu 97: Nguồn cấp máu động mạch chính cho bàng quang là gì?
+A. Động mạch trực tràng trên và dưới
+B. Động mạch thẹn trong và động mạch bịt
+C. Các động mạch bàng quang trên và dưới
+D. Các nhánh từ động mạch sinh dục
+Đáp án: C
+Giải thích: Bàng quang được cấp máu chủ yếu bởi các động mạch bàng quang trên và dưới, cả hai đều là nhánh của thân trước động mạch chậu trong.
+Câu 98: Động mạch bàng quang trên là đoạn còn mở thông của động mạch nào trong thời kỳ phôi thai?
+A. Động mạch cùng giữa
+B. Động mạch rốn
+C. Động mạch tử cung
+D. Động mạch mông dưới
+Đáp án: B
+Giải thích: Đoạn đầu của động mạch bàng quang trên chính là phần gần của động mạch rốn thời kỳ bào thai vẫn còn mở thông để cấp máu cho bàng quang. Phần xa của động mạch rốn bị bít lại tạo thành dây chằng rốn trong.
+Câu 99: Máu tĩnh mạch từ bàng quang được dẫn lưu chủ yếu về đâu?
+A. Tĩnh mạch chủ dưới
+B. Đám rối tĩnh mạch Batson
+C. Các tĩnh mạch chậu trong
+D. Tĩnh mạch cửa
+Đáp án: C
+Giải thích: Các tĩnh mạch từ bàng quang tạo thành một đám rối tĩnh mạch, chủ yếu ở các mặt dưới-bên, và sau đó dẫn lưu về các tĩnh mạch chậu trong.
+Câu 100: Hầu hết các mạch bạch huyết của bàng quang đổ về nhóm hạch nào?
+A. Các hạch bẹn
+B. Các hạch cạnh động mạch chủ
+C. Các hạch chậu ngoài
+D. Các hạch mạc treo
+Đáp án: C
+Giải thích: Mặc dù có nhiều đường dẫn lưu, hầu hết các mạch bạch huyết từ bàng quang đều đổ về các hạch chậu ngoài.
+ 
+Phần IV: Niệu đạo
+4.1. Niệu đạo Nam: Các đoạn và Cấu trúc Đặc biệt
+Câu 121: Niệu đạo nam có chiều dài trung bình là bao nhiêu?
+A. 8 - 10 cm
+B. 12 - 15 cm
+C. 18 - 20 cm
+D. 25 - 30 cm
+Đáp án: C
+Giải thích: Niệu đạo nam dài khoảng 18 - 20 cm, đi từ lỗ niệu đạo trong ở cổ bàng quang đến lỗ niệu đạo ngoài ở đỉnh quy đầu.
+Câu 122: Niệu đạo nam được chia thành bao nhiêu đoạn giải phẫu chính?
+A. 2 đoạn: cố định và di động
+B. 3 đoạn: tiền liệt, màng, xốp
+C. 4 đoạn: trước tiền liệt, tiền liệt, màng, xốp
+D. 5 đoạn
+Đáp án: C
+Giải thích: Niệu đạo sau được chia thành đoạn trước tiền liệt, tiền liệt và màng. Niệu đạo trước là đoạn xốp. Tổng cộng có 4 đoạn.
+Câu 123: Đoạn niệu đạo nào của nam giới là ngắn nhất, hẹp nhất (không kể lỗ ngoài) và khó giãn nhất?
+A. Đoạn trước tiền liệt
+B. Đoạn tiền liệt
+C. Đoạn màng
+D. Đoạn hành xốp
+Đáp án: C
+Giải thích: Đoạn màng là đoạn ngắn nhất (khoảng 1.5 cm), khó giãn nhất và hẹp nhất (nếu không kể lỗ niệu đạo ngoài) của niệu đạo.
+Câu 124: Đoạn niệu đạo nào đi xuyên qua tuyến tiền liệt?
+A. Đoạn trước tiền liệt
+B. Đoạn tiền liệt
+C. Đoạn màng
+D. Đoạn hành xốp
+Đáp án: B
+Giải thích: Đoạn tiền liệt dài khoảng 3 - 4 cm và đi qua mô tuyến tiền liệt, nằm gần mặt trước của tuyến hơn là mặt sau.
+Câu 125: Cấu trúc nào sau đây nằm trên thành sau của niệu đạo tiền liệt, chứa lỗ đổ của các ống phóng tinh?
+A. Mào niệu đạo
+B. Xoang tiền liệt
+C. Ụ núi (gò tinh)
+D. Lưỡi gà bàng quang
+Đáp án: C
+Giải thích: Trên khoảng giữa của mào niệu đạo có một gò nhô lên gọi là ụ núi (verumontanum hay gò tinh). Ở hai bên của lỗ túi bầu dục tiền liệt trên ụ núi là hai lỗ đổ của các ống phóng tinh.
+Câu 126: Túi bầu dục tiền liệt được xem là di tích tương đồng với cấu trúc nào ở nữ giới?
+A. Tử cung
+B. Vòi trứng
+C. Âm đạo
+D. Âm vật
+Đáp án: C
+Giải thích: Túi bầu dục tiền liệt là một túi cùng phát triển từ các ống cận trung thận (ống Müller) hoặc xoang niệu dục và được xem như tương đương với âm đạo ở nữ.
+Câu 127: Cơ thắt niệu đạo ngoài (cơ thắt vân) bao quanh đoạn niệu đạo nào của nam giới?
+A. Đoạn trước tiền liệt
+B. Đoạn tiền liệt
+C. Đoạn màng
+D. Đoạn xốp
+Đáp án: C
+Giải thích: Đoạn màng của niệu đạo được bao quanh bởi một lớp cơ vân xếp theo hình vòng, tạo nên cơ thắt niệu đạo ngoài, có vai trò quan trọng trong việc chủ động nín tiểu.
+Câu 128: Đoạn niệu đạo nào của nam giới nằm trong vật xốp?
+A. Chỉ đoạn màng
+B. Chỉ đoạn tiền liệt
+C. Đoạn xốp
+D. Toàn bộ niệu đạo
+Đáp án: C
+Giải thích: Đoạn xốp là đoạn dài nhất, nằm hoàn toàn trong vật xốp của dương vật, từ dưới màng đáy chậu đến lỗ niệu đạo ngoài.
+Câu 129: Đoạn rộng nhất của toàn bộ ống niệu đạo nam là đoạn nào?
+A. Niệu đạo tiền liệt
+B. Niệu đạo màng
+C. Niệu đạo hành (phần gần của niệu đạo xốp)
+D. Hố thuyền
+Đáp án: C
+Giải thích: Đoạn bắt đầu của niệu đạo xốp, được bao quanh bởi hành xốp, được gọi là niệu đạo hành. Đây là đoạn rộng nhất của niệu đạo.
+Câu 130: Chỗ hẹp nhất của toàn bộ ống niệu đạo nam là ở đâu?
+A. Cổ bàng quang (lỗ niệu đạo trong)
+B. Đoạn màng
+C. Lỗ niệu đạo ngoài (lỗ sáo)
+D. Đoạn niệu đạo dương vật
+Đáp án: C
+Giải thích: Lỗ niệu đạo ngoài là chỗ hẹp nhất của niệu đạo. Điều này có ý nghĩa lâm sàng vì các dụng cụ đưa qua niệu đạo phải có kích thước nhỏ hơn lỗ này, và sỏi nhỏ có thể đi qua toàn bộ niệu đạo nhưng lại bị kẹt ở đây.
+Câu 131: Các tuyến hành niệu đạo (tuyến Cowper) đổ vào đoạn niệu đạo nào?
+A. Đoạn tiền liệt
+B. Đoạn màng
+C. Đoạn hành của niệu đạo xốp
+D. Hố thuyền
+Đáp án: C
+Giải thích: Các tuyến hành niệu đạo nằm trong khoang đáy chậu sâu, và ống tiết của chúng xuyên qua màng đáy chậu để đổ vào phần gần của niệu đạo xốp (niệu đạo hành).
+4.2. Niệu đạo Nữ và So sánh
+Câu 132: Niệu đạo nữ có chiều dài và đường kính trung bình là bao nhiêu?
+A. Dài 10 cm, đường kính 4 mm
+B. Dài 4 cm, đường kính 6 mm
+C. Dài 8 cm, đường kính 8 mm
+D. Dài 6 cm, đường kính 5 mm
+Đáp án: B
+Giải thích: Niệu đạo nữ ngắn, thường chỉ dài khoảng 4 cm, và có đường kính tương đối rộng, khoảng 5 - 6 mm.
+Câu 133: Lỗ niệu đạo ngoài ở nữ nằm ở đâu?
+A. Trong âm đạo
+B. Ngay sau âm vật
+C. Ở tiền đình âm đạo, ngay trước lỗ âm đạo
+D. Ở hai bên môi bé
+Đáp án: C
+Giải thích: Lỗ niệu đạo ngoài ở nữ nằm trong tiền đình âm đạo, giữa hai môi bé, ngay phía trước lỗ âm đạo và khoảng 2.5 cm sau âm vật.
+Câu 134: Niệu đạo nữ liên quan mật thiết với thành nào của âm đạo?
+A. Thành trước
+B. Thành sau
+C. Hai thành bên
+D. Không liên quan trực tiếp
+Đáp án: A
+Giải thích: Niệu đạo nữ dính chặt vào thành trước của âm đạo trên suốt đường đi của nó. Mối liên quan này quan trọng trong phẫu thuật sàn chậu.
+Câu 135: Đặc điểm nào sau đây là sự khác biệt cơ bản giữa niệu đạo nam và nữ?
+A. Niệu đạo nữ có cơ thắt ngoài, niệu đạo nam không có
+B. Niệu đạo nam có cả chức năng tiết niệu và sinh sản, niệu đạo nữ chỉ có chức năng tiết niệu
+C. Niệu đạo nữ dài và cong hơn niệu đạo nam
+D. Niệu đạo nam được lót bởi biểu mô vảy, niệu đạo nữ lót bởi biểu mô chuyển tiếp
+Đáp án: B
+Giải thích: Một khác biệt chức năng cơ bản là niệu đạo nam là đường dẫn chung cho cả nước tiểu và tinh dịch, trong khi niệu đạo nữ chỉ đơn thuần dẫn nước tiểu. Các khác biệt khác bao gồm chiều dài, độ cong và các cấu trúc liên quan.
+Câu 136: Tại sao nhiễm trùng đường tiết niệu (viêm bàng quang) phổ biến hơn ở nữ giới?
+A. Do hệ miễn dịch của nữ yếu hơn
+B. Do niệu đạo nữ ngắn, thẳng và gần hậu môn, tạo điều kiện cho vi khuẩn dễ dàng xâm nhập vào bàng quang
+C. Do pH nước tiểu của nữ có tính kiềm hơn
+D. Do niệu đạo nữ không có các tuyến tiết chất kháng khuẩn
+Đáp án: B
+Giải thích: Về mặt giải phẫu, niệu đạo nữ ngắn (4 cm so với 18-20 cm ở nam), thẳng và có lỗ ngoài gần với hậu môn (nguồn vi khuẩn E. coli). Những yếu tố này làm cho quãng đường vi khuẩn phải di chuyển để đến bàng quang ngắn hơn và dễ dàng hơn nhiều so với ở nam giới.
+4.3. Lâm sàng: Chấn thương và Bất thường
+Câu 137: Ca lâm sàng: Một cậu bé bị ngã dạng chân, đập mạnh vùng đáy chậu vào một thanh ngang. Sau đó cậu bé bị đau, sưng tím vùng bìu và không thể đi tiểu. Chẩn đoán có khả năng nhất là gì?
+A. Vỡ bàng quang
+B. Vỡ tinh hoàn
+C. Đứt niệu đạo sau (đoạn màng)
+D. Đứt niệu đạo trước (đoạn hành)
+Đáp án: D
+Giải thích: Cơ chế chấn thương này điển hình gây ép niệu đạo hành vào bờ dưới của khớp mu, dẫn đến đứt hoặc dập nát đoạn niệu đạo này. Bí tiểu và tụ máu ở đáy chậu và bìu là các dấu hiệu kinh điển.
+Câu 138: Trong chấn thương gây đứt niệu đạo hành, nước tiểu và máu sẽ lan đến các vùng nào sau đây?
+A. Lan vào trong chậu hông
+B. Lan xuống đùi
+C. Lan ra bìu, dương vật và lên thành bụng trước (dưới mạc Scarpa)
+D. Lan vào ổ phúc mạc
+Đáp án: C
+Giải thích: Niệu đạo hành nằm trong khoang đáy chậu nông, được giới hạn bởi mạc Colles. Khoang này thông với khoang dưới da của bìu, dương vật và thành bụng trước (dưới mạc Scarpa). Do đó, khi niệu đạo hành bị vỡ, nước tiểu sẽ lan theo các khoang này. Mạc Colles bám vào ngành ngồi mu và màng đáy chậu ngăn không cho nước tiểu lan xuống đùi hoặc vào sâu trong chậu hông.
+Câu 139: Chấn thương nào sau đây thường gây tổn thương niệu đạo sau (đoạn tiền liệt - màng)?
+A. Ngã ngồi dạng chân
+B. Gãy xương chậu
+C. Chấn thương trực tiếp vào dương vật
+D. Đặt thông tiểu thô bạo
+Đáp án: B
+Giải thích: Gãy xương chậu, đặc biệt là gãy ngành mu, có thể gây ra lực xé rách làm đứt niệu đạo ở chỗ nối giữa đoạn màng và đoạn tiền liệt, nơi nó được cố định bởi hoành niệu dục. Đây là một tổn thương nặng, thường đi kèm với các chấn thương nghiêm trọng khác.
+Câu 140: Khi niệu đạo sau bị đứt do gãy xương chậu, nước tiểu sẽ tràn vào đâu?
+A. Khoang đáy chậu nông (bìu, dương vật)
+B. Khoang chậu hông ngoài phúc mạc
+C. Ổ phúc mạc
+D. Khoang sau phúc mạc quanh thận
+Đáp án: B
+Giải thích: Niệu đạo sau nằm trong chậu hông. Khi nó bị đứt, nước tiểu sẽ thoát ra và tụ lại trong khoang chậu hông ngoài phúc mạc, xung quanh bàng quang và tuyến tiền liệt.
+Câu 141: Tật lỗ tiểu thấp là một dị tật bẩm sinh ở nam giới, đặc trưng bởi điều gì?
+A. Lỗ niệu đạo ngoài nằm ở mặt lưng của dương vật
+B. Lỗ niệu đạo ngoài nằm ở mặt bụng của dương vật, ở vị trí gần hơn bình thường
+C. Hẹp bao quy đầu
+D. Không có niệu đạo
+Đáp án: B
+Giải thích: Tật lỗ tiểu thấp là tình trạng lỗ niệu đạo ngoài không mở ra ở đỉnh quy đầu mà ở một vị trí nào đó trên mặt bụng (mặt dưới) của dương vật, bìu hoặc đáy chậu.
+Câu 142: Tật lỗ tiểu thấp thường đi kèm với bất thường nào khác?
+A. Tinh hoàn ẩn
+B. Cong dương vật và bất thường bao quy đầu (khuyết mặt bụng)
+C. Thoát vị bẹn
+D. Thận móng ngựa
+Đáp án: B
+Giải thích: Tật lỗ tiểu thấp thường đi kèm với hai đặc điểm khác: dương vật bị cong về phía mặt bụng (do dải xơ) và bao quy đầu bị khuyết ở mặt bụng, tạo ra hình ảnh "mũ trùm" ở mặt lưng.
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let skipMode = true;
+
+            lines.forEach(line => {
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                const isQuestionHeader = line.match(/^Câu\s*(\d+)[^\.\:]*[\.\:]?\s*(.*)/i);
+
+                if (isQuestionHeader) {
+                    skipMode = false;
+                    let id = isQuestionHeader[1];
+                    let textPart = isQuestionHeader[2] || '';
+                    currentQ = { id: id, question: textPart, options: {}, answer: '' };
+                } else if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; 
+                    }
+                } else if (!skipMode && currentQ) {
+                    if (isOptionA) currentQ.options['A'] = isOptionA[1].trim();
+                    else if (isOptionB) currentQ.options['B'] = isOptionB[1].trim();
+                    else if (isOptionC) currentQ.options['C'] = isOptionC[1].trim();
+                    else if (isOptionD) currentQ.options['D'] = isOptionD[1].trim();
+                    else if (!line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng|Ca lâm sàng)/i)) {
+                        currentQ.question += (currentQ.question ? ' ' : '') + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(110 * 60); 
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(110 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(110 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => { if (appState === 'quiz') setIsPaused(!isPaused); };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                if (percent >= 0.9) return { title: "Hệ Tiết Niệu Hoàn Hảo!", text: "Xuất sắc! Bạn đã nắm vững từng đài bể thận và niệu quản. Chức năng lọc của bạn thật hoàn hảo!", icon: "fa-droplet", color: "text-fuchsia-600 bg-fuchsia-50 border-fuchsia-200" };
+                if (percent >= 0.7) return { title: "Lọc Máu Ổn Định!", text: "Bạn đã làm rất tốt! Chỉ cần ôn lại một chút về mạch máu thận là bạn sẽ đạt điểm tuyệt đối.", icon: "fa-stethoscope", color: "text-indigo-500 bg-indigo-50 border-indigo-200" };
+                if (percent >= 0.5) return { title: "Coi Chừng Sỏi Thận!", text: "Giải phẫu hệ tiết niệu khá phức tạp với nhiều liên quan. Hãy cố gắng xem lại bản đồ các đài thận nhé!", icon: "fa-book-medical", color: "text-orange-500 bg-orange-50 border-orange-200" };
+                return { title: "Cần 'Lọc' Lại Kiến Thức!", text: "Đừng nản chí! Hãy đọc kỹ giải thích trong tài liệu gốc để khơi thông lại hệ thống kiến thức và làm lại nhé!", icon: "fa-notes-medical", color: "text-red-500 bg-red-50 border-red-200" };
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-fuchsia-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner"><i className="fa-solid fa-droplet text-5xl text-white"></i></div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Giải Phẫu Thận - Tiết Niệu</h1>
+                                <p className="text-fuchsia-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-fuchsia-100 p-3 rounded-xl text-fuchsia-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p><p className="text-2xl font-black text-slate-800">{questions.length}</p></div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-orange-100 p-3 rounded-xl text-orange-600"><i className="fa-regular fa-clock text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p><p className="text-2xl font-black text-slate-800">110 Phút</p></div>
+                                    </div>
+                                </div>
+                                <div className="bg-fuchsia-50 rounded-2xl p-6 mb-10 border border-fuchsia-100 flex items-start gap-4 text-fuchsia-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-fuchsia-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-fuchsia-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-fuchsia-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button onClick={startQuiz} className="w-full bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-fuchsia-600/40 flex items-center justify-center gap-3 uppercase tracking-wide">
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300 ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none`}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg"><i className="fa-solid fa-book-open text-xl text-fuchsia-600"></i> Danh sách câu hỏi</h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}><i className="fa-solid fa-xmark text-xl"></i></button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                if (!!answers[i]) style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                if (currentIndex === i && appState !== 'review') style += " ring-2 ring-fuchsia-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-orange-400 !bg-orange-50 text-orange-600";
+                                return (
+                                    <button key={i} onClick={() => { if (appState === 'review') { document.getElementById(`review-q-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { setCurrentIndex(i); } if(window.innerWidth < 768) setShowMatrix(false); }} className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}>
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-orange-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài</button>
+                            ) : appState === 'review' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-arrow-left text-lg"></i> Về bảng điểm</button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-fuchsia-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-fuchsia-700 transition-colors"><i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu</button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-fuchsia-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-fuchsia-200"><i className="fa-solid fa-droplet text-2xl"></i></div>
+                                <div className="hidden sm:block"><h1 className="text-sm font-black text-slate-800 uppercase tracking-tight">Thận - Tiết Niệu</h1><p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu bởi TeamDrCat</p></div>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i> {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-fuchsia-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                {appState === 'review' && <div className="px-5 py-2.5 rounded-2xl font-bold bg-orange-100 text-orange-700 flex items-center gap-2"><i className="fa-solid fa-eye text-lg"></i> <span className="hidden sm:inline">Chế độ xem lại</span></div>}
+                                <button className="md:hidden bg-fuchsia-50 text-fuchsia-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}><i className="fa-solid fa-bars text-lg"></i></button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-fuchsia-50 text-fuchsia-600 rounded-full flex items-center justify-center mx-auto mb-8"><i className="fa-solid fa-pause text-5xl"></i></div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <button onClick={togglePause} className="bg-fuchsia-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-fuchsia-200 hover:bg-fuchsia-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50"><i className="fa-solid fa-shield-halved text-4xl"></i></div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            {msg && <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}><i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i><h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3><p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p></div>}
+                                            <div className="flex flex-col items-center gap-1 mb-8"><div className="flex items-baseline gap-2"><span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span><span className="text-2xl font-bold text-slate-300">/ {questions.length}</span></div><p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p></div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100"><p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p><p className="text-xl font-black text-emerald-700">{calculateScore()}</p></div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100"><p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p><p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p></div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100"><p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p><p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p></div>
+                                                <div className="bg-fuchsia-50 p-3 rounded-xl border border-fuchsia-100"><p className="text-[10px] font-black text-fuchsia-600 uppercase mb-1">Cờ</p><p className="text-xl font-black text-fuchsia-700">{flagged.size}</p></div>
+                                            </div>
+                                            <button onClick={restartQuiz} className="w-full bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide mb-3"><i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test</button>
+                                            <button onClick={() => { setAppState('review'); setCurrentIndex(0); }} className="w-full bg-fuchsia-100 hover:bg-fuchsia-200 text-fuchsia-700 text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wide"><i className="fa-solid fa-eye text-xl"></i> Xem lại bài làm</button>
+                                        </div>
+                                    </div>
+                                ) : appState === 'review' ? (
+                                    <div className="space-y-6 animate-in fade-in duration-300">
+                                        <div className="bg-orange-50 p-4 rounded-2xl border border-orange-200 flex items-center justify-between shadow-sm sticky top-0 z-20"><h2 className="text-lg font-black text-orange-800 uppercase tracking-tight"><i className="fa-solid fa-list-check mr-2"></i> Danh sách tất cả câu hỏi</h2></div>
+                                        {questions.length > 0 ? questions.map((q, index) => {
+                                            const isSelected = !!answers[index];
+                                            const isCorrect = answers[index] === q.answer;
+                                            return (
+                                                <div key={index} id={`review-q-${index}`} className={`bg-white rounded-[1.5rem] shadow-sm border-2 p-6 md:p-8 relative overflow-hidden ${isSelected ? (isCorrect ? 'border-emerald-200' : 'border-red-200') : 'border-slate-200'}`}>
+                                                    <div className="flex justify-between items-center mb-6">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest text-white shadow-sm ${isSelected ? (isCorrect ? 'bg-emerald-500' : 'bg-red-500') : 'bg-slate-400'}`}>Câu {q.id}</span>
+                                                            {isSelected ? (isCorrect ? <span className="text-emerald-600 font-bold text-sm"><i className="fa-solid fa-check mr-1"></i>Đúng</span> : <span className="text-red-600 font-bold text-sm"><i className="fa-solid fa-xmark mr-1"></i>Sai</span>) : <span className="text-slate-500 font-bold text-sm"><i className="fa-solid fa-minus mr-1"></i>Chưa trả lời</span>}
+                                                        </div>
+                                                    </div>
+                                                    <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{q.question}</h3>
+                                                    <div className="grid gap-3">
+                                                        {['A', 'B', 'C', 'D'].map(key => {
+                                                            const label = q.options[key];
+                                                            if (!label) return null;
+                                                            const isUserChoice = answers[index] === key;
+                                                            const isCorrectOption = q.answer === key;
+                                                            let stateStyle = "border-slate-200 bg-slate-50 text-slate-500 opacity-70 grayscale";
+                                                            if (isCorrectOption) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm ring-1 ring-emerald-500";
+                                                            else if (isUserChoice) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            return (
+                                                                <div key={key} className={`w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 relative ${stateStyle}`}>
+                                                                    <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 ${isCorrectOption ? 'bg-emerald-500 text-white border-emerald-500' : isUserChoice ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-2 border-slate-200'}`}>{key}</span>
+                                                                    <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                    {isCorrectOption && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                    {isUserChoice && !isCorrectOption && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            );
+                                        }) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Vui lòng dán toàn bộ nội dung file Word vào biến <b>rawQuizData</b> trong mã nguồn.</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {questions.length > 0 ? (
+                                            <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                                <div className="flex justify-between items-center mb-6">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="bg-fuchsia-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                        <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                    </div>
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${flagged.has(currentIndex) ? 'bg-orange-50 border-orange-400 text-orange-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600'}`}><i className="fa-solid fa-flag text-sm"></i><span className="hidden sm:inline">Đánh dấu</span></button>
+                                                </div>
+                                                <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+                                                <div className="grid gap-3">
+                                                    {['A', 'B', 'C', 'D'].map(key => {
+                                                        const label = currentQ?.options[key];
+                                                        if (!label) return null;
+                                                        const isSelected = answers[currentIndex] === key;
+                                                        const isCorrect = currentQ.answer === key;
+                                                        const showAnswerState = hasAnsweredCurrent;
+                                                        let stateStyle = "border-slate-200 bg-white hover:border-fuchsia-300 hover:bg-fuchsia-50/50";
+                                                        if (showAnswerState) {
+                                                            if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                            else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                        }
+                                                        return (
+                                                            <button key={key} onClick={() => handleSelectAnswer(key)} disabled={showAnswerState} className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}>
+                                                                <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${showAnswerState ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') : 'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-fuchsia-600 group-hover:text-white group-hover:border-fuchsia-600'}`}>{key}</span>
+                                                                <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                {showAnswerState && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                {showAnswerState && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200 mt-10">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Đang nạp dữ liệu. Vui lòng kiểm tra mã nguồn (index.html) xem biến <b>rawQuizData</b> đã được nạp chưa.</p>
+                                            </div>
+                                        )}
+
+                                        {questions.length > 0 && (
+                                            <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                                <button onClick={() => setCurrentIndex(p => Math.max(0, p - 1))} disabled={currentIndex === 0} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span></button>
+                                                <button onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))} disabled={currentIndex === questions.length - 1} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i></button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
